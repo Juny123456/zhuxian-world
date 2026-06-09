@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="黄名理">
+<title>诛仙世界 · 神州浩土</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-0: #0b0a0d;
+    --ink-1: #131217;
+    --ink-2: #1b1a20;
+    --ink-3: #24232b;
+    --ink-4: #2e2c36;
+    --stone: #8b8790;
+    --mist: #b8b3bd;
+    --paper: #e4dfe9;
+    --bone: #f0ecf4;
+    --cinnabar: #c93e2f;
+    --cinnabar-glow: #e85544;
+    --gold: #b8944b;
+    --jade: #5a8f7b;
+    --warn: #d4a42e;
+    --radius: 2px;
+    --radius-lg: 4px;
+    --step-6: clamp(2.8rem, 5vw + 1rem, 5.5rem);
+    --step-5: clamp(2rem, 4vw + 0.8rem, 4rem);
+    --step-4: clamp(1.6rem, 2.5vw + 0.5rem, 3rem);
+    --step-3: clamp(1.25rem, 1.5vw + 0.4rem, 2rem);
+    --step-2: clamp(1rem, 1vw + 0.3rem, 1.35rem);
+    --step-1: clamp(0.85rem, 0.8vw + 0.2rem, 1.05rem);
+    --step-0: clamp(0.75rem, 0.6vw + 0.15rem, 0.9rem);
+    --spacing-2xs: 0.25rem;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4.5rem;
+    --spacing-4xl: 7rem;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    background: var(--ink-0);
+    color: var(--mist);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--cinnabar); color: var(--bone); }
+
+  /* ---------- Typography ---------- */
+  h1, h2, h3, h4, .serif { font-family: 'Noto Serif SC', serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- Layout ---------- */
+  .container { width: min(92%, 1280px); margin-inline: auto; }
+
+  section { padding-block: var(--spacing-4xl); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: var(--spacing-md) 0;
+    transition: background 0.4s var(--ease-out-expo);
+  }
+  .nav.scrolled { background: color-mix(in srgb, var(--ink-0) 92%, transparent); backdrop-filter: blur(12px); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    width: min(92%, 1280px); margin-inline: auto;
+  }
+  .nav-logo { display: flex; align-items: center; gap: var(--spacing-sm); text-decoration: none; }
+  .nav-logo-icon {
+    width: 32px; height: 32px; background: var(--cinnabar);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    transform: rotate(180deg);
+  }
+  .nav-logo-text {
+    font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: var(--step-2);
+    color: var(--bone); letter-spacing: 0.15em;
+  }
+  .nav-links { display: flex; gap: var(--spacing-xl); list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--stone); font-size: var(--step-0);
+    font-weight: 400; letter-spacing: 0.06em;
+    transition: color 0.25s var(--ease-out-quint);
+  }
+  .nav-links a:hover { color: var(--cinnabar-glow); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center;
+    padding-top: 0; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.18;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 40%, var(--cinnabar) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 70%, var(--jade) 0%, transparent 70%),
+      radial-gradient(ellipse at center, var(--ink-1) 0%, var(--ink-0) 100%);
+  }
+  .hero-bg-lines {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.06;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 3px, var(--mist) 3px, var(--mist) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 3px, var(--mist) 3px, var(--mist) 4px);
+  }
+  .hero-bg-mountain {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 40%; z-index: 0; opacity: 0.12;
+    background:
+      linear-gradient(175deg, transparent 30%, var(--ink-2) 31%, var(--ink-2) 33%, transparent 34%),
+      linear-gradient(170deg, transparent 45%, var(--ink-2) 46%, var(--ink-2) 48%, transparent 49%),
+      linear-gradient(178deg, transparent 55%, var(--ink-2) 56%, var(--ink-2) 58%, transparent 59%),
+      linear-gradient(172deg, transparent 65%, var(--ink-2) 66%, var(--ink-2) 67%, transparent 68%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace; font-size: var(--step-0);
+    color: var(--cinnabar); letter-spacing: 0.2em; margin-bottom: var(--spacing-lg);
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: var(--step-6);
+    color: var(--bone); line-height: 1.15; letter-spacing: 0.04em;
+    margin-bottom: var(--spacing-xl);
+  }
+  .hero-title span { color: var(--cinnabar); }
+  .hero-subtitle {
+    font-size: var(--step-2); color: var(--stone); font-weight: 300;
+    max-width: 520px; margin-bottom: var(--spacing-2xl); line-height: 1.8;
+  }
+  .hero-meta {
+    display: flex; gap: var(--spacing-2xl); margin-bottom: var(--spacing-3xl);
+    font-family: 'JetBrains Mono', monospace; font-size: var(--step-0); color: var(--stone);
+  }
+  .hero-meta-item { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+  .hero-meta-value { color: var(--bone); font-size: var(--step-3); font-weight: 500; }
+  .hero-meta-label { font-size: var(--step-0); opacity: 0.7; letter-spacing: 0.05em; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-family: 'Noto Sans SC', sans-serif; font-size: var(--step-1);
+    font-weight: 500; text-decoration: none; letter-spacing: 0.06em;
+    border: none; cursor: pointer;
+    transition: all 0.3s var(--ease-out-quint);
+  }
+  .btn-primary {
+    background: var(--cinnabar); color: var(--bone);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--cinnabar-glow); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--mist); border: 1px solid var(--ink-4);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-ghost:hover { border-color: var(--cinnabar); color: var(--cinnabar-glow); }
+
+  /* ---------- Section Header ---------- */
+  .section-header { margin-bottom: var(--spacing-3xl); }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: var(--step-0);
+    color: var(--cinnabar); letter-spacing: 0.2em; margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif; font-weight: 700;
+    font-size: var(--step-4); color: var(--bone);
+    letter-spacing: 0.04em; line-height: 1.25;
+  }
+  .section-desc {
+    font-size: var(--step-1); color: var(--stone); max-width: 560px;
+    margin-top: var(--spacing-md); font-weight: 300; line-height: 1.8;
+  }
+
+  /* ---------- Classes ---------- */
+  .classes { background: var(--ink-1); }
+  .classes-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--spacing-md);
+  }
+  .class-card {
+    position: relative; background: var(--ink-2); padding: var(--spacing-xl) var(--spacing-lg);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: transform 0.35s var(--ease-out-expo), background 0.35s var(--ease-out-expo);
+    cursor: default; overflow: hidden;
+  }
+  .class-card:hover { transform: translateY(-4px); background: var(--ink-3); }
+  .class-card-icon {
+    font-size: 2.6rem; margin-bottom: var(--spacing-md);
+    display: block; filter: grayscale(0.4);
+  }
+  .class-card-name { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: var(--step-2); color: var(--bone); margin-bottom: var(--spacing-xs); }
+  .class-card-role { font-family: 'JetBrains Mono', monospace; font-size: var(--step-0); color: var(--cinnabar); margin-bottom: var(--spacing-md); letter-spacing: 0.05em; }
+  .class-card-desc { font-size: var(--step-0); color: var(--stone); line-height: 1.7; font-weight: 300; }
+  .class-card-accent {
+    position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--cinnabar); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .class-card:hover .class-card-accent { transform: scaleX(1); }
+
+  /* ---------- Features ---------- */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md);
+  }
+  .feature-item {
+    position: relative; padding: var(--spacing-2xl) 0;
+    border-top: 1px solid var(--ink-4);
+  }
+  .feature-number {
+    font-family: 'JetBrains Mono', monospace; font-size: var(--step-3); color: var(--cinnabar);
+    margin-bottom: var(--spacing-md); font-weight: 500;
+  }
+  .feature-title { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: var(--step-2); color: var(--bone); margin-bottom: var(--spacing-sm); }
+  .feature-desc { font-size: var(--step-0); color: var(--stone); line-height: 1.8; font-weight: 300; }
+
+  /* ---------- Tech Specs ---------- */
+  .tech { background: var(--ink-1); }
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-left: 1px solid var(--ink-4);
+  }
+  .tech-item {
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    border-right: 1px solid var(--ink-4); border-bottom: 1px solid var(--ink-4);
+  }
+  .tech-value { font-family: 'JetBrains Mono', monospace; font-size: var(--step-2); font-weight: 500; color: var(--bone); margin-bottom: var(--spacing-xs); }
+  .tech-label { font-size: var(--step-0); color: var(--stone); letter-spacing: 0.05em; }
+
+  /* ---------- News ---------- */
+  .news-list { display: grid; gap: 0; }
+  .news-item {
+    display: grid; grid-template-columns: 120px 1fr auto; gap: var(--spacing-xl);
+    align-items: center; padding: var(--spacing-xl) 0;
+    border-bottom: 1px solid var(--ink-4);
+    transition: background 0.25s var(--ease-out-quint);
+    cursor: default;
+  }
+  .news-item:hover { background: color-mix(in srgb, var(--ink-1) 60%, transparent); margin-inline: -1rem; padding-inline: 1rem; }
+  .news-date { font-family: 'JetBrains Mono', monospace; font-size: var(--step-0); color: var(--stone); }
+  .news-tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; padding: 2px 8px; letter-spacing: 0.1em;
+    border: 1px solid var(--cinnabar); color: var(--cinnabar);
+  }
+  .news-tag.announcement { border-color: var(--warn); color: var(--warn); }
+  .news-tag.event { border-color: var(--jade); color: var(--jade); }
+  .news-title { font-size: var(--step-1); font-weight: 500; color: var(--bone); }
+  .news-arrow { color: var(--stone); font-size: var(--step-2); transition: color 0.25s; }
+  .news-item:hover .news-arrow { color: var(--cinnabar-glow); }
+
+  /* ---------- Quote ---------- */
+  .quote { background: var(--ink-1); position: relative; overflow: hidden; }
+  .quote-inner { max-width: 720px; margin-inline: auto; text-align: center; padding-block: var(--spacing-4xl); }
+  .quote-text {
+    font-family: 'Noto Serif SC', serif; font-weight: 600; font-size: var(--step-3);
+    color: var(--bone); line-height: 1.8; letter-spacing: 0.06em;
+    position: relative; z-index: 2;
+  }
+  .quote-text::before {
+    content: '「'; position: absolute; top: -3rem; left: 50%; transform: translateX(-50%);
+    font-size: 6rem; color: var(--cinnabar); opacity: 0.15; font-weight: 900;
+  }
+  .quote-author {
+    font-family: 'JetBrains Mono', monospace; font-size: var(--step-0); color: var(--stone);
+    margin-top: var(--spacing-xl); letter-spacing: 0.1em;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    padding-block: var(--spacing-3xl) var(--spacing-xl);
+    border-top: 1px solid var(--ink-4);
+  }
+  .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--spacing-2xl); }
+  .footer-brand { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: var(--step-3); color: var(--bone); letter-spacing: 0.08em; }
+  .footer-info { font-size: var(--step-0); color: var(--stone); line-height: 1.8; }
+  .footer-copy { margin-top: var(--spacing-2xl); padding-top: var(--spacing-lg); border-top: 1px solid var(--ink-3); font-size: var(--step-0); color: var(--stone); display: flex; justify-content: space-between; }
+
+  /* ---------- Scroll indicator ---------- */
+  .scroll-indicator {
+    position: absolute; bottom: var(--spacing-2xl); left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm);
+    z-index: 2; color: var(--stone); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.2em; animation: float 2.5s var(--ease-out-quint) infinite;
+  }
+  .scroll-line { width: 1px; height: 48px; background: var(--ink-4); position: relative; overflow: hidden; }
+  .scroll-line::after {
+    content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
+    background: var(--cinnabar); animation: scrollDown 2.5s var(--ease-out-quint) infinite;
+  }
+
+  @keyframes scrollDown {
+    0%, 20% { top: -100%; }
+    50%, 70% { top: 100%; }
+    100% { top: 100%; }
+  }
+  @keyframes float {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* ---------- Fade in ---------- */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .classes-grid { grid-template-columns: repeat(3, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .classes-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: clamp(2rem, 8vw, 3.2rem); }
+    .nav-links { display: none; }
+    .news-item { grid-template-columns: 1fr; gap: var(--spacing-xs); }
+    .news-date { order: -1; }
+    .news-arrow { display: none; }
+    .hero-meta { flex-direction: column; gap: var(--spacing-md); }
+  }
+  @media (max-width: 480px) {
+    .classes-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <span class="nav-logo-text">诛仙世界</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#classes">职业</a></li>
+      <li><a href="#features">特色</a></li>
+      <li><a href="#tech">规格</a></li>
+      <li><a href="#news">动态</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-lines"></div>
+  <div class="hero-bg-mountain"></div>
+  <div class="container hero-content">
+    <p class="hero-label">UNREAL ENGINE 5 · PURE MMO</p>
+    <h1 class="hero-title">情撼九天<br><span>一剑诛仙</span></h1>
+    <p class="hero-subtitle">
+      改编自萧鼎经典仙侠小说，以虚幻5引擎全新打造的国风仙侠MMO端游。超大地图、动态天气、深度副本，邀你共赴神州浩土。
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-value">UE5</span>
+        <span class="hero-meta-label">游戏引擎</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-value">6+</span>
+        <span class="hero-meta-label">可选职业</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-value">S3</span>
+        <span class="hero-meta-label">当前赛季</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-value">Q4 2026</span>
+        <span class="hero-meta-label">蒸汽平台</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: var(--spacing-md);">
+      <a href="https://zxsj.wanmei.com" class="btn btn-primary" target="_blank" rel="noopener">前往官网</a>
+      <a href="#classes" class="btn btn-ghost">探索职业</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section id="classes" class="classes">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-label">Classes</p>
+      <h2 class="section-title">六道 · 职业传承</h2>
+      <p class="section-desc">正邪对立，三道七脉。每个职业拥有独特功法体系与战斗风格，在PVE与PVP中各擅胜场。</p>
+    </div>
+    <div class="classes-grid fade-in">
+      <div class="class-card">
+        <div class="class-card-accent"></div>
+        <span class="class-card-icon">&#x1FAA3;</span>
+        <h3 class="class-card-name">青云</h3>
+        <p class="class-card-role">SWORDSMAN · RANGED</p>
+        <p class="class-card-desc">御剑飞行，操控雷电。远程法术输出，单体和群体伤害兼备，机动性强，飘逸灵动。</p>
+      </div>
+      <div class="class-card">
+        <div class="class-card-accent"></div>
+        <span class="class-card-icon">&#x1F5E1;</span>
+        <h3 class="class-card-name">鬼王</h3>
+        <p class="class-card-role">TANK · MELEE</p>
+        <p class="class-card-desc">大刀防御减伤，双刀连击输出。可切换形态，具备回血与免控能力，副本MT首选。</p>
+      </div>
+      <div class="class-card">
+        <div class="class-card-accent"></div>
+        <span class="class-card-icon">&#x1F4AB;</span>
+        <h3 class="class-card-name">合欢</h3>
+        <p class="class-card-role">ASSASSIN · BURST</p>
+        <p class="class-card-desc">高爆发刺客，技能迅捷凌厉。位移频繁，召唤影子协同作战，瞬间伤害突出，身法飘逸。</p>
+      </div>
+      <div class="class-card">
+        <div class="class-card-accent"></div>
+        <span class="class-card-icon">&#x1F4A7;</span>
+        <h3 class="class-card-name">灵汐</h3>
+        <p class="class-card-role">HEALER · SUPPORT</p>
+        <p class="class-card-desc">唯一治疗职业，操控水流与灵鱼。群奶、单奶、护盾、减伤，PVE组队需求极大。</p>
+      </div>
+      <div class="class-card">
+        <div class="class-card-accent"></div>
+        <span class="class-card-icon">&#x1F525;</span>
+        <h3 class="class-card-name">焚香</h3>
+        <p class="class-card-role">MAGE · BURST</p>
+        <p class="class-card-desc">远程法师，高爆发火焰输出。炎焚香如炮台站桩输出，咒焚香持续单体伤害，多人战亮眼。</p>
+      </div>
+      <div class="class-card">
+        <div class="class-card-accent"></div>
+        <span class="class-card-icon">&#x1F549;</span>
+        <h3 class="class-card-name">天音阁</h3>
+        <p class="class-card-role">MONK · HYBRID</p>
+        <p class="class-card-desc">佛修之道，S3新职业。输出与治疗双功法切换，以「梵音」能量为核心，刚柔并济。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">神州浩土 · 万象新生</h2>
+      <p class="section-desc">不止于画面，更是对仙侠世界沉浸感的全方位重塑。</p>
+    </div>
+    <div class="features-grid fade-in">
+      <div class="feature-item">
+        <div class="feature-number">01</div>
+        <h3 class="feature-title">虚幻5引擎</h3>
+        <p class="feature-desc">Lumen 动态全局光照、Nanite 虚拟几何体技术，呈现电影级画质。体积云与光线追踪还原真实云海变幻。</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">02</div>
+        <h3 class="feature-title">无缝大世界</h3>
+        <p class="feature-desc">超大规模无缝地图，从青云山到极北无相岭，广袤神州自由探索，所见之处皆可抵达。</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">03</div>
+        <h3 class="feature-title">动态天气系统</h3>
+        <p class="feature-desc">真实气象模拟，晴雨虹间、冬去春生、昼夜更迭。水雾结冰、雨滴还原，身临其境。</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">04</div>
+        <h3 class="feature-title">赛季制更新</h3>
+        <p class="feature-desc">每赛季带来新副本、新地图、新机制。S1 孤心撼海 ×《剑来》联动，S2 禅音破晓，持续加码。</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">05</div>
+        <h3 class="feature-title">自由飞行</h3>
+        <p class="feature-desc">御剑飞行、骑乘灵兽，真实的飞行操控与自然的骑乘动作，四海遨游无拘无束。</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">06</div>
+        <h3 class="feature-title">深度副本</h3>
+        <p class="feature-desc">从黄泉冥府到弈星天象，多种风格五人/十人/二十人团本，每场战斗都是策略与配合的考验。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tech" class="tech">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-label">Specifications</p>
+      <h2 class="section-title">技术规格</h2>
+    </div>
+    <div class="tech-grid fade-in">
+      <div class="tech-item">
+        <div class="tech-value">Unreal Engine 5</div>
+        <div class="tech-label">开发引擎</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">Lumen + Nanite</div>
+        <div class="tech-label">渲染技术</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">Ray Tracing</div>
+        <div class="tech-label">光线追踪</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">24H Dynamic</div>
+        <div class="tech-label">天气系统</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">Seamless World</div>
+        <div class="tech-label">地图架构</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">20-Player Raid</div>
+        <div class="tech-label">最大团本</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">Season 3</div>
+        <div class="tech-label">版本节奏</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-value">Steam China</div>
+        <div class="tech-label">发行平台</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="news">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-label">News</p>
+      <h2 class="section-title">最新动态</h2>
+    </div>
+    <div class="news-list fade-in">
+      <div class="news-item">
+        <span class="news-date">2026.06.07</span>
+        <span class="news-title">跨服帮派联赛落幕——瑶光沁雪「执剑悟心」勇夺冠军</span>
+        <span><span class="news-tag event">赛事</span></span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.06.03</span>
+        <span class="news-title">6月3日全服例行维护公告——万象星枢升至17级，副本奖励优化</span>
+        <span><span class="news-tag announcement">公告</span></span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.05.27</span>
+        <span class="news-title">5月27日例行维护公告</span>
+        <span><span class="news-tag announcement">公告</span></span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026.05.22</span>
+        <span class="news-title">新版本「血炼八荒」上线——新职业炼血、仙府系统正式登场</span>
+        <span><span class="news-tag event">版本</span></span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2025.12.17</span>
+        <span class="news-title">周年庆版本「禅音破晓」定档——新职业天音阁、极北秘境无相岭</span>
+        <span><span class="news-tag event">周年庆</span></span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2025.07.09</span>
+        <span class="news-title">「孤心撼海」S1赛季上线——联手《剑来》动画展开深度联动</span>
+        <span><span class="news-tag event">联动</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="container">
+    <div class="quote-inner fade-in">
+      <p class="quote-text">天地不仁，以万物为刍狗。然我辈修行之人，当逆天改命，一剑破万法。</p>
+      <p class="quote-author">—— 《诛仙》· 萧鼎</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">诛仙世界</div>
+        <p class="footer-info" style="margin-top: var(--spacing-sm);">纯血MMO赛季制新端游<br>完美世界 · 青云工作室</p>
+      </div>
+      <div class="footer-info">
+        Steam 平台预计 2026年Q4 上线<br>
+        官方网站：<a href="https://zxsj.wanmei.com" style="color: var(--cinnabar); text-decoration: none;">zxsj.wanmei.com</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <span>作者：黄名理</span>
+      <span class="mono" style="font-size: 0.7rem;">&copy; 2026 完美世界. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Nav smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
